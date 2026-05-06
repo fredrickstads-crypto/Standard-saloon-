@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Touch Salon | Beauty in Kampala</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #d97706;
+      --dark: #1f2937;
+      --light: #f8fafc;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    header {
+      background: var(--dark);
+      color: white;
+      padding: 15px 20px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      background-image:url("h3.jpg");
+      background-size : cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      text-shadow : 5px 3px rgba(0,0,0,0.5);
+      margin-top: 60px;
+    }
+
+    .hero-content {
+      max-width: 750px;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 35px;
+    }
+
+    .cta-button {
+      background: var(--primary);
+      color: white;
+      padding: 16px 36px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .cta-button:hover {
+      background: #b45309;
+      transform: scale(1.05);
+    }
+
+    section {
+      padding: 70px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 45px;
+      font-size: 2.1rem;
+      color: var(--dark);
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .service-card {
+      background: linear-gradient(red , grey);
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+    }
+
+    /* Manual Gallery */
+    .gallery-container {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 420px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .gallery-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .prev { left: 15px; }
+    .next { right: 15px; }
+
+    /* Testimonials */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .testimonial-card {
+      background: linear-gradient(cyan,grey);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    /* Floating WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      z-index: 2000;
+      text-decoration: none;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">Golden Touch</div>
+      <div>📍 Kampala • Beauty Salon</div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Look Beautiful.<br>Feel Amazing.</h1>
+      <p>Professional Hair • Nails • Makeup • Facials</p>
+      <button class="cta-button" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        Book Appointment
+      </button>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section style="background-image: url('bg1.jpg'); background-size:cover;">
+    <h2>Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>💇‍♀️ Hair Services</h3>
+        <p>Weaves, Braids, Relaxers, Cuts, Coloring & Styling</p>
+      </div>
+      <div class="service-card">
+        <h3>💅 Nails</h3>
+        <p>Manicure, Pedicure, Gel Nails, Acrylic</p>
+      </div>
+      <div class="service-card">
+        <h3>🧖‍♀️ Facial & Skin Care</h3>
+        <p>Facials, Waxing, Eyebrow Shaping</p>
+      </div>
+      <div class="service-card">
+        <h3>💄 Makeup</h3>
+        <p>Bridal & Party Makeup</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manual Gallery -->
+  <section style="background:linear-gradient(grey ,pink);">
+    <h2>Our Work</h2>
+    <div class="gallery-container">
+      <div class="slides" id="slides">
+        <div class="slide" style="background-image : url('g1.jpg');"></div>
+        <div class="slide" style="background-image: url('g2.jpg');"></div>
+        <div class="slide" style="background-image: url('g3.jpg');"></div>
+      </div>
+      <button class="gallery-btn prev" onclick="prevSlide()">‹</button>
+      <button class="gallery-btn next" onclick="nextSlide()">›</button>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section style="background : linear-gradient(pink,grey);">
+    <h2>What Our Clients Say</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <p>"Best braids in Kampala! The service is professional and friendly."</p>
+        <strong>— Aisha, Kisaasi</strong>
+      </div>
+      <div class="testimonial-card">
+        <p>"My nails and pedicure came out perfect. I keep coming back!"</p>
+        <strong>— Sarah, Ntinda</strong>
+      </div>
+      <div class="testimonial-card">
+        <p>"Great makeup for my wedding. Highly recommend!"</p>
+        <strong>— Mary, Makerere</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="background : linear-gradient(grey,pink);">
+    <h2>Visit or Book Now</h2>
+    <p style="text-align: center; font-size: 1.25rem; margin-bottom: 30px;">
+      📍 Near Kisementi, Kampala<br>
+      <strong style="font-size: 1.5rem; color: var(--primary);">0758 991 506</strong>
+    </p>
+    
+    <div style="text-align: center;">
+      <a href="https://wa.me/256758991506?text=Hello%20Freca%20Beauty%20Salon%2C%20I%20want%20to%20book%20an%20appointment" 
+         target="_blank" 
+         class="cta-button">
+        Book via WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/256758991506" class="whatsapp-float" target="_blank">
+    💬
+  </a>
+
+  <footer>
+    <p>&copy; 2026 Golden Touch Salon • Kampala</p>
+    <p>Beauty that shines from within</p>
+  </footer>
+
+  <script>
+    // Manual Gallery Controls
+    let currentSlide = 0;
+    const slides = document.getElementById('slides');
+    const totalSlides = 3;
+
+    function showSlide(n) {
+      currentSlide = (n + totalSlides) % totalSlides;
+      slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+
+    function nextSlide() {
+      showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      showSlide(currentSlide - 1);
+    }
+
+    console.log("%c✅ Standard Salon Landing Page (Manual Gallery) Loaded", "color: #d97706; font-weight: bold");
+  </script>
+</body>
+</html>
